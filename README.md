@@ -32,17 +32,24 @@ La API queda en `http://localhost:3000` y la documentación en `http://localhost
 | Requisito | Estado |
 |---|---|
 | CRUD de productos | Listo |
-| Documentación Swagger | Listo (`/api-docs`) |
+| CRUD de usuarios (solo administrador) | Listo |
+| Flujo de contacto (envío público y bandeja del administrador) | Listo |
 | Registro e inicio de sesión | Listo |
 | Protección de rutas con JWT y roles | Listo |
-| Flujo de contacto | Listo |
+| Documentación Swagger | Listo (`/api-docs`) |
+| Versionado de rutas | Listo (`/api/v1`) |
+| Integración con el front | Listo |
 
-## Endpoints de productos
+## Endpoints (prefijo `/api/v1`)
 
-| Método | Ruta | Descripción |
-|---|---|---|
-| GET | `/products` | Lista productos (filtro opcional `?categoria=`) |
-| GET | `/products/:id` | Detalle de un producto |
-| POST | `/products` | Crea un producto |
-| PUT | `/products/:id` | Actualiza un producto |
-| DELETE | `/products/:id` | Elimina un producto |
+| Método | Ruta | Acceso | Descripción |
+|---|---|---|---|
+| POST | `/auth/register` | Público | Registra un cliente y devuelve el JWT |
+| POST | `/auth/login` | Público | Inicia sesión y devuelve el JWT |
+| GET | `/auth/me` | Autenticado | Datos del usuario del token |
+| GET | `/products` | Público | Lista productos (filtro opcional `?categoria=`) |
+| GET | `/products/:id` | Público | Detalle de un producto |
+| POST, PUT, DELETE | `/products`, `/products/:id` | Administrador | Crea, actualiza y elimina productos |
+| POST | `/contact` | Público | Envía un mensaje de contacto |
+| GET | `/contact`, `/contact/:id` | Administrador | Lee los mensajes recibidos |
+| GET, POST, PUT, DELETE | `/users`, `/users/:id` | Administrador | CRUD de usuarios |

@@ -13,10 +13,10 @@ const app = express()
 app.use(cors({ origin: process.env.CORS_ORIGIN }))
 app.use(express.json())
 
-app.use('/auth', authRouter)
-app.use('/products', productsRouter)
-app.use('/contact', contactRouter)
-app.use('/users', usersRouter)
+app.use('/api/v1/auth', authRouter)
+app.use('/api/v1/products', productsRouter)
+app.use('/api/v1/contact', contactRouter)
+app.use('/api/v1/users', usersRouter)
 
 // Documentacion generada por swagger.js
 const swaggerFile = JSON.parse(readFileSync('./swagger-output.json'))

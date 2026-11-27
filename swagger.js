@@ -12,7 +12,7 @@ const doc = {
       type: 'apiKey',
       in: 'header',
       name: 'Authorization',
-      description: 'Escribe: Bearer <token> (el token se obtiene en /auth/login)',
+      description: 'Escribe: Bearer <token> (el token se obtiene en /api/v1/auth/login)',
     },
   },
 }
