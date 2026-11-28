@@ -20,7 +20,7 @@ function aUsuario(fila) {
   return { id: Number(fila.id), nombre: fila.nombre, correo: fila.correo, tipo: fila.tipo }
 }
 
-function validarRegistro(datos) {
+export function validarRegistro(datos) {
   const errores = []
   const { run, nombre, apellidos, correo, contrasena, fechaNacimiento, region, comuna, direccion } = datos
 

@@ -15,7 +15,7 @@
       "type": "apiKey",
       "in": "header",
       "name": "Authorization",
-      "description": "Escribe: Bearer <token> (el token se obtiene en /auth/login)"
+      "description": "Escribe: Bearer <token> (el token se obtiene en /api/v1/auth/login)"
     }
   },
   "paths": {
@@ -32,7 +32,7 @@
         }
       }
     },
-    "/auth/register": {
+    "/api/v1/auth/register": {
       "post": {
         "tags": [
           "Autenticación"
@@ -111,7 +111,7 @@
         }
       }
     },
-    "/auth/login": {
+    "/api/v1/auth/login": {
       "post": {
         "tags": [
           "Autenticación"
@@ -156,7 +156,7 @@
         }
       }
     },
-    "/auth/me": {
+    "/api/v1/auth/me": {
       "get": {
         "tags": [
           "Autenticación"
@@ -185,7 +185,7 @@
         ]
       }
     },
-    "/products/": {
+    "/api/v1/products/": {
       "get": {
         "tags": [
           "Productos"
@@ -297,7 +297,7 @@
         ]
       }
     },
-    "/products/{id}": {
+    "/api/v1/products/{id}": {
       "get": {
         "tags": [
           "Productos"
@@ -466,7 +466,7 @@
         ]
       }
     },
-    "/contact/": {
+    "/api/v1/contact/": {
       "post": {
         "tags": [
           "Contacto"
@@ -543,7 +543,7 @@
         ]
       }
     },
-    "/contact/{id}": {
+    "/api/v1/contact/{id}": {
       "get": {
         "tags": [
           "Contacto"
@@ -578,6 +578,329 @@
           },
           "404": {
             "description": "Mensaje no encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Lista los usuarios",
+        "description": "Solo para administradores. Nunca incluye las contraseñas.",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Token ausente, inválido o expirado"
+          },
+          "403": {
+            "description": "El usuario no es administrador"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Crea un usuario",
+        "description": "Solo para administradores. A diferencia del registro público, aquí se elige el tipo de usuario.",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos del usuario",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "run": {
+                  "type": "string",
+                  "example": "191102207"
+                },
+                "nombre": {
+                  "type": "string",
+                  "example": "Ana"
+                },
+                "apellidos": {
+                  "type": "string",
+                  "example": "Pérez Soto"
+                },
+                "correo": {
+                  "type": "string",
+                  "example": "ana.perez@gmail.com"
+                },
+                "contrasena": {
+                  "type": "string",
+                  "example": "abcd"
+                },
+                "tipo": {
+                  "type": "string",
+                  "example": "Vendedor"
+                },
+                "fechaNacimiento": {
+                  "type": "string",
+                  "example": "1998-05-20"
+                },
+                "region": {
+                  "type": "string",
+                  "example": "Región de Valparaíso"
+                },
+                "comuna": {
+                  "type": "string",
+                  "example": "Quilpué"
+                },
+                "direccion": {
+                  "type": "string",
+                  "example": "Calle 1 #123"
+                }
+              },
+              "required": [
+                "run",
+                "nombre",
+                "apellidos",
+                "correo",
+                "contrasena",
+                "tipo",
+                "region",
+                "comuna",
+                "direccion"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Usuario creado"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "401": {
+            "description": "Token ausente, inválido o expirado"
+          },
+          "403": {
+            "description": "El usuario no es administrador"
+          },
+          "409": {
+            "description": "El correo o el RUN ya están registrados"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/{id}": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Obtiene un usuario por id",
+        "description": "Solo para administradores.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Token ausente, inválido o expirado"
+          },
+          "403": {
+            "description": "El usuario no es administrador"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Actualiza un usuario",
+        "description": "Solo para administradores. Si no se envía la contraseña, se conserva la actual. No se puede cambiar el tipo de la propia cuenta.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos del usuario",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "run": {
+                  "type": "string",
+                  "example": "191102207"
+                },
+                "nombre": {
+                  "type": "string",
+                  "example": "Ana"
+                },
+                "apellidos": {
+                  "type": "string",
+                  "example": "Pérez Soto"
+                },
+                "correo": {
+                  "type": "string",
+                  "example": "ana.perez@gmail.com"
+                },
+                "contrasena": {
+                  "type": "string",
+                  "example": "abcd"
+                },
+                "tipo": {
+                  "type": "string",
+                  "example": "Vendedor"
+                },
+                "fechaNacimiento": {
+                  "type": "string",
+                  "example": "1998-05-20"
+                },
+                "region": {
+                  "type": "string",
+                  "example": "Región de Valparaíso"
+                },
+                "comuna": {
+                  "type": "string",
+                  "example": "Quilpué"
+                },
+                "direccion": {
+                  "type": "string",
+                  "example": "Calle 1 #123"
+                }
+              },
+              "required": [
+                "run",
+                "nombre",
+                "apellidos",
+                "correo",
+                "contrasena",
+                "tipo",
+                "region",
+                "comuna",
+                "direccion"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "401": {
+            "description": "Token ausente, inválido o expirado"
+          },
+          "403": {
+            "description": "El usuario no es administrador"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          },
+          "409": {
+            "description": "El correo o el RUN ya están registrados"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Elimina un usuario",
+        "description": "Solo para administradores. No se puede eliminar la propia cuenta.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Intento de eliminar la propia cuenta"
+          },
+          "401": {
+            "description": "Token ausente, inválido o expirado"
+          },
+          "403": {
+            "description": "El usuario no es administrador"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
           }
         },
         "security": [
