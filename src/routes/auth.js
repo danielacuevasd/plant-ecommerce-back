@@ -19,8 +19,7 @@ router.post('/login', (req, res) => {
   // #swagger.tags = ['Autenticación']
   // #swagger.summary = 'Inicia sesión'
   // #swagger.description = 'Valida las credenciales y devuelve un token JWT. Úsalo en el botón Authorize como: Bearer <token>'
-  // #swagger.parameters['body'] = { in: 'body', description: 'Credenciales', required: true, schema: { $correo: 'marcelo.caceres@profesor.duoc.cl', $contrasena: 'admin' } }
-  // #swagger.responses[200] = { description: 'Devuelve token y usuario' }
+  // #swagger.parameters['body'] = { in: 'body', description: 'Credenciales', required: true, schema: { $correo: 'usuario@correo.cl', $contrasena: 'tu-contraseña' } }  // #swagger.responses[200] = { description: 'Devuelve token y usuario' }
   // #swagger.responses[401] = { description: 'Credenciales incorrectas' }
   return login(req, res)
 })

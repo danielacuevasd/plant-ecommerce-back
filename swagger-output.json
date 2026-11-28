@@ -129,11 +129,11 @@
               "properties": {
                 "correo": {
                   "type": "string",
-                  "example": "marcelo.caceres@profesor.duoc.cl"
+                  "example": "usuario@correo.cl"
                 },
                 "contrasena": {
                   "type": "string",
-                  "example": "admin"
+                  "example": "tu-contraseña"
                 }
               },
               "required": [
