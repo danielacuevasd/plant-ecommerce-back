@@ -19,7 +19,10 @@ app.use('/api/v1/contact', contactRouter)
 app.use('/api/v1/users', usersRouter)
 
 // Documentacion generada por swagger.js
+// Se quita el host para que Swagger use la dirección desde la que se abre (local o publicada)
 const swaggerFile = JSON.parse(readFileSync('./swagger-output.json'))
+delete swaggerFile.host
+delete swaggerFile.schemes
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerFile))
 
 // Verifica que la API y la base de datos respondan
